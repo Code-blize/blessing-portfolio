@@ -31,6 +31,7 @@
   />
 
   <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
   <script src="js/meadow.js" defer></script>
 </head>
 <body>
@@ -97,20 +98,17 @@
     <!-- Step 3: Sticky Scroll-Reveal Interactive Meadow Hero -->
     <section class="meadow-track" id="meadowTrack" aria-label="Interactive wildflower meadow introduction">
       <div class="meadow-stage" id="meadowStage">
-        <!-- Soft blurred edge-matched ambient layer (fills tall portrait phones seamlessly) -->
         <div class="meadow-ambient-bg" aria-hidden="true">
           <img src="assets/meadow-look-up.jpeg" alt="" class="meadow-ambient-img meadow-ambient-img--look" />
           <img src="assets/meadow-wave.jpeg" alt="" class="meadow-ambient-img meadow-ambient-img--wave" id="ambientBlurWave" />
         </div>
 
-        <!-- Subtle sunlit breathing glow from upper right -->
         <div class="meadow-sun-glow" aria-hidden="true"></div>
 
-        <!-- Main Aligned Hero Artwork (Frame 1 -> Frame 2) -->
         <div class="meadow-art-wrap" id="meadowArtWrap">
           <img
             src="assets/meadow-look-up.jpeg"
-            alt="Fluffy brown teddy bear wearing round glasses and a dusty-rose ribbon bow, sitting in a sunlit wildflower meadow looking up at the clouds."
+            alt="Fluffy brown teddy bear wearing round glasses, sitting in a sunlit wildflower meadow looking up at the clouds."
             class="meadow-frame meadow-frame--look"
             id="frameLook"
             decoding="async"
@@ -118,13 +116,12 @@
           />
           <img
             src="assets/meadow-wave.jpeg"
-            alt="The same teddy bear turning to wave warmly beneath fluffy white cloud lettering reading I'm Obasi-Uzoma Blessing."
+            alt="The same teddy bear wearing round glasses and a dusty-rose ribbon bow, waving warmly beneath fluffy white cloud lettering reading I'm Obasi-Uzoma Blessing."
             class="meadow-frame meadow-frame--wave"
             id="frameWave"
             decoding="async"
           />
 
-          <!-- Accessible invisible tap hotspot locked directly over the bear -->
           <button
             type="button"
             class="bear-hotspot"
@@ -137,21 +134,16 @@
           </button>
         </div>
 
-        <!-- Soft top legibility sheen behind frosted navbar -->
         <div class="meadow-top-vignette" aria-hidden="true"></div>
-
-        <!-- Interactive layers: floating dandelion pollen + click-to-plant wildflowers -->
         <div class="pollen-layer" id="pollenLayer" aria-hidden="true"></div>
         <div class="flower-layer" id="flowerLayer" aria-hidden="true"></div>
 
-        <!-- Right-side minimal scroll-beat indicator pill -->
         <div class="stage-dots" id="stageDots" role="group" aria-label="Hero sequence steps">
           <button type="button" class="stage-dot is-active" data-step="0" aria-label="View quiet meadow scene" title="Quiet meadow"></button>
           <button type="button" class="stage-dot" data-step="1" aria-label="Reveal cloud greeting" title="Hello!"></button>
           <button type="button" class="stage-dot" data-step="2" aria-label="Scroll to portfolio workspace" title="Portfolio workspace"></button>
         </div>
 
-        <!-- Bottom subtle hint & motion control -->
         <div class="hero-bottom-bar">
           <div class="hint-pill" id="hintPill">
             <span class="hint-main">
@@ -176,35 +168,350 @@
           </button>
         </div>
 
-        <!-- Soft organic fade into Step 4 workspace surface -->
         <div class="meadow-bottom-fade" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- Temporary Step 4 Placeholder Shell (replaced next once Hero is approved) -->
-    <section class="workspace-next" id="workspace-next" aria-label="Upcoming portfolio workspace">
-      <div class="placeholder-card">
-        <p class="eyebrow">Step 4 Next &middot; Sunlit Bento Workspace</p>
-        <h1>Hero &amp; Navbar Checkpoint</h1>
-        <p class="lead">
-          Once you confirm how the frosted navbar, Frame 1 &rarr; Frame 2 cloud greeting, mobile cropping,
-          and click-to-plant wildflowers look on desktop and phone, we will replace this calm placeholder
-          with the full sunlit bento overview, projects, research, poetry, and contact footer.
-        </p>
+    <!-- Step 4: Sunlit Bento Overview (keeps id="workspace-next" so meadow.js scroll dot works cleanly) -->
+    <section class="bento-workspace" id="workspace-next" aria-labelledby="intro-heading">
+      <div class="bento-shell" id="about">
+        <!-- Left Intro Column + Corner Bear Vignette -->
+        <div class="intro-col">
+          <div class="intro-copy">
+            <p class="intro-eyebrow">Data Science &middot; Applied ML &middot; Geospatial Analysis</p>
+            <h1 id="intro-heading">Hi, I&rsquo;m Obasi-Uzoma Blessing</h1>
+            <p class="intro-tagline">
+              Turning complex spatial, environmental, and civic data into reproducible, public-interest insight.
+            </p>
+            <p class="intro-bio">
+              With a Physics background and self-taught roots in applied machine learning and GIS, I build
+              lightweight, reproducible pipelines for climate resilience, spatial equity, and everyday decision-making.
+            </p>
 
-        <div class="anchor-grid">
-          <div class="anchor-box" id="about"><strong>About</strong><span>Physics + self-taught ML &amp; GIS</span></div>
-          <div class="anchor-box" id="projects"><strong>Projects</strong><span>Featured pipelines &amp; live apps</span></div>
-          <div class="anchor-box" id="research"><strong>Research</strong><span>NDHS-FL &amp; climate studies</span></div>
-          <div class="anchor-box" id="skills"><strong>Skills</strong><span>Python, GIS, SQL, remote sensing</span></div>
-          <div class="anchor-box" id="writing"><strong>Writing</strong><span>Essays, visual stories &amp; poems</span></div>
-          <div class="anchor-box" id="contact"><strong>Connect</strong><span>GitHub, LinkedIn, Medium, email</span></div>
+            <div class="intro-actions">
+              <a class="btn-primary" href="#projects">
+                Explore Projects <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn-secondary" href="#research">Read Research</a>
+            </div>
+          </div>
+
+          <div class="intro-bear-wrap">
+            <img
+              src="assets/workspace-bear.png"
+              alt="The bespectacled brown teddy bear with a dusty-rose ribbon bow sitting with a canvas backpack, stacked notebooks, an open field journal, and a magnifying glass among wildflowers."
+              class="intro-bear"
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('.intro-bear-wrap').classList.add('is-missing')"
+            />
+          </div>
+        </div>
+
+        <!-- Right Sunlit Bento Grid -->
+        <div class="bento-grid">
+          <!-- About & Philosophy -->
+          <article class="bento-card about-card">
+            <div>
+              <div class="card-head">
+                <h2>About &amp; Philosophy</h2>
+                <a class="card-link" href="#research">Research &rarr;</a>
+              </div>
+              <p>
+                I care about open methodology, honest limitations, and lightweight tools built for real-world
+                conditions &mdash; not just clean benchmark scores.
+              </p>
+            </div>
+
+            <!-- Flat 2D topographic contour motif -->
+            <svg class="topo-strip" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true" fill="none">
+              <path d="M-10 62 C55 34, 105 70, 175 40 C235 14, 280 42, 332 22" stroke="#6f8f77" stroke-opacity="0.48" stroke-width="1.4" />
+              <path d="M-10 50 C60 22, 112 58, 180 28 C238 4, 284 30, 332 10" stroke="#1f4d3a" stroke-opacity="0.34" stroke-width="1.2" />
+              <path d="M-10 74 C64 48, 118 76, 192 50 C246 30, 290 54, 332 36" stroke="#8aa88e" stroke-opacity="0.42" stroke-width="1.2" />
+              <line x1="80" y1="0" x2="80" y2="74" stroke="#1f4d3a" stroke-opacity="0.08" stroke-dasharray="3 4" />
+              <line x1="160" y1="0" x2="160" y2="74" stroke="#1f4d3a" stroke-opacity="0.08" stroke-dasharray="3 4" />
+              <line x1="240" y1="0" x2="240" y2="74" stroke="#1f4d3a" stroke-opacity="0.08" stroke-dasharray="3 4" />
+              <circle cx="178" cy="39" r="3.5" fill="#1f4d3a" />
+              <circle cx="178" cy="39" r="7.5" stroke="#1f4d3a" stroke-opacity="0.28" />
+            </svg>
+          </article>
+
+          <!-- Core Domains -->
+          <article class="bento-card">
+            <div class="card-head">
+              <h2>Core Domains</h2>
+            </div>
+
+            <div class="domain-grid">
+              <div class="domain-tile">
+                <svg class="domain-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16M7 16v-5M12 16V7M17 16v-3" />
+                </svg>
+                <strong>Data Science</strong>
+                <span>Statistical modeling &amp; ML</span>
+              </div>
+
+              <div class="domain-tile">
+                <svg class="domain-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 20 6.5 20 15.5 12 20 4 15.5 4 6.5 12 2" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+                <strong>Geospatial / GIS</strong>
+                <span>H3 grids &amp; spatial analysis</span>
+              </div>
+
+              <div class="domain-tile">
+                <svg class="domain-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
+                </svg>
+                <strong>Climate Research</strong>
+                <span>Flood &amp; flare analytics</span>
+              </div>
+
+              <div class="domain-tile">
+                <svg class="domain-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.3" />
+                  <circle cx="6" cy="17" r="2.3" />
+                  <circle cx="18" cy="17" r="2.3" />
+                  <path d="M10.8 7 7.1 14.9M13.2 7l3.7 7.9M8.3 17h7.4" />
+                </svg>
+                <strong>Applied AI</strong>
+                <span>Federated &amp; offline tools</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Research & Projects -->
+          <article class="bento-card bento-card--wide">
+            <div class="card-head">
+              <h2>Featured Research &amp; Projects</h2>
+              <a class="card-link" href="#projects">View All Projects &rarr;</a>
+            </div>
+
+            <div class="spotlight-grid">
+              <!-- Spotlight 1: Urban Service Access Audit -->
+              <div class="spotlight-card">
+                <svg class="spotlight-thumb" viewBox="0 0 240 135" aria-hidden="true">
+                  <rect width="240" height="135" fill="#e9f1e6" />
+                  <g stroke="#2a5943" stroke-opacity="0.28" stroke-width="1.2">
+                    <polygon points="78,34 94,25 110,34 110,52 94,61 78,52" fill="#8bb997" fill-opacity="0.45" />
+                    <polygon points="110,34 126,25 142,34 142,52 126,61 110,52" fill="#3a7254" fill-opacity="0.62" />
+                    <polygon points="142,34 158,25 174,34 174,52 158,61 142,52" fill="#c7dec3" fill-opacity="0.58" />
+                    <polygon points="62,61 78,52 94,61 94,79 78,88 62,79" fill="#d8e6d1" fill-opacity="0.6" />
+                    <polygon points="94,61 110,52 126,61 126,79 110,88 94,79" fill="#1f4d3a" fill-opacity="0.72" />
+                    <polygon points="126,61 142,52 158,61 158,79 142,88 126,79" fill="#639a74" fill-opacity="0.58" />
+                    <polygon points="158,61 174,52 190,61 190,79 174,88 158,79" fill="#e2cbb5" fill-opacity="0.72" />
+                    <polygon points="78,88 94,79 110,88 110,106 94,115 78,106" fill="#9bc2a1" fill-opacity="0.48" />
+                    <polygon points="110,88 126,79 142,88 142,106 126,115 110,106" fill="#d59472" fill-opacity="0.58" />
+                    <polygon points="142,88 158,79 174,88 174,106 158,115 142,106" fill="#e6d6c3" fill-opacity="0.66" />
+                  </g>
+                  <circle cx="110" cy="70" r="4" fill="#fffdf8" stroke="#1f4d3a" stroke-width="2" />
+                  <circle cx="142" cy="70" r="3" fill="#fffdf8" stroke="#1f4d3a" stroke-width="1.6" />
+                </svg>
+                <div class="spotlight-body">
+                  <span class="spotlight-tag">Geospatial &middot; Live</span>
+                  <h3>Urban Service Access Audit</h3>
+                  <p>H3 tessellation, OSMnx road friction, E2SFCA scoring, and facility-allocation optimization for Lagos.</p>
+                  <div class="spotlight-links">
+                    <a href="https://urban-service-access-audit.streamlit.app" target="_blank" rel="noopener noreferrer">Live App &#8599;</a>
+                    <a href="https://github.com/Code-blize/urban-service-access-audit" target="_blank" rel="noopener noreferrer">Repo &#8599;</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spotlight 2: GeoSim FUTO Terrain -->
+              <div class="spotlight-card">
+                <svg class="spotlight-thumb" viewBox="0 0 240 135" aria-hidden="true">
+                  <rect width="240" height="135" fill="#f1efe3" />
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M18 112 C62 84, 108 100, 152 62 C182 36, 208 46, 228 24" stroke="#99b08a" stroke-width="1.8" />
+                    <path d="M18 96 C66 64, 112 80, 156 44 C186 20, 210 30, 228 10" stroke="#6f8f77" stroke-width="1.6" />
+                    <path d="M18 124 C74 102, 122 114, 166 78 C194 56, 214 62, 228 44" stroke="#c3a57b" stroke-width="1.5" />
+                    <ellipse cx="146" cy="68" rx="48" ry="26" stroke="#1f4d3a" stroke-opacity="0.35" stroke-width="1.3" />
+                    <ellipse cx="146" cy="68" rx="30" ry="15" stroke="#1f4d3a" stroke-opacity="0.52" stroke-width="1.3" />
+                    <ellipse cx="146" cy="68" rx="13" ry="6.5" stroke="#1f4d3a" stroke-opacity="0.72" stroke-width="1.4" />
+                  </g>
+                  <circle cx="146" cy="68" r="3" fill="#b76c47" />
+                  <circle cx="94" cy="86" r="2.5" fill="#1f4d3a" />
+                  <circle cx="182" cy="52" r="2.5" fill="#1f4d3a" />
+                </svg>
+                <div class="spotlight-body">
+                  <span class="spotlight-tag">Spatial IDW &middot; Repo</span>
+                  <h3>GeoSim FUTO Terrain</h3>
+                  <p>3D terrain reconstruction from campus GPS elevation data using Inverse Distance Weighting (IDW).</p>
+                  <div class="spotlight-links">
+                    <a href="https://github.com/Code-blize/geosim-futo" target="_blank" rel="noopener noreferrer">View Repo &#8599;</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spotlight 3: Niger Delta Gas Flaring -->
+              <div class="spotlight-card">
+                <svg class="spotlight-thumb" viewBox="0 0 240 135" aria-hidden="true">
+                  <rect width="240" height="135" fill="#f7efe7" />
+                  <g stroke="#d9c6b2" stroke-width="1" stroke-dasharray="3 4">
+                    <line x1="22" y1="32" x2="218" y2="32" />
+                    <line x1="22" y1="68" x2="218" y2="68" />
+                    <line x1="22" y1="104" x2="218" y2="104" />
+                  </g>
+                  <path d="M22 92 L52 74 L84 82 L116 58 L148 64 L182 40 L218 46 L218 118 L22 118 Z" fill="#e2875e" fill-opacity="0.22" />
+                  <path d="M22 92 L52 74 L84 82 L116 58 L148 64 L182 40 L218 46" fill="none" stroke="#c85f32" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+                  <circle cx="52" cy="74" r="3.2" fill="#c85f32" />
+                  <circle cx="116" cy="58" r="3.2" fill="#c85f32" />
+                  <circle cx="182" cy="40" r="3.8" fill="#8f3618" stroke="#fff7f0" stroke-width="1.5" />
+                  <circle cx="218" cy="46" r="3.2" fill="#c85f32" />
+                </svg>
+                <div class="spotlight-body">
+                  <span class="spotlight-tag">Remote Sensing &middot; Published</span>
+                  <h3>Niger Delta Gas Flaring</h3>
+                  <p>Multi-year World Bank flare volume trends (2012&ndash;2025) and spatial storytelling on Substack.</p>
+                  <div class="spotlight-links">
+                    <a href="#writing">Story Details &darr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Skills & Toolkit -->
+          <article class="bento-card bento-card--wide">
+            <div class="card-head">
+              <h2>Skills &amp; Toolkit</h2>
+              <a class="card-link" href="#skills">Full Stack &rarr;</a>
+            </div>
+
+            <div class="toolkit-groups">
+              <div class="toolkit-group">
+                <span class="toolkit-label">Languages &amp; ML</span>
+                <div class="pill-row">
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">PyTorch</span>
+                  <span class="skill-pill">Scikit-learn</span>
+                  <span class="skill-pill">NumPy</span>
+                  <span class="skill-pill">Pandas</span>
+                  <span class="skill-pill">SciPy</span>
+                  <span class="skill-pill">Flower</span>
+                </div>
+              </div>
+
+              <div class="toolkit-group">
+                <span class="toolkit-label">Geospatial</span>
+                <div class="pill-row">
+                  <span class="skill-pill">QGIS</span>
+                  <span class="skill-pill">ArcGIS Pro</span>
+                  <span class="skill-pill">GeoPandas</span>
+                  <span class="skill-pill">Shapely</span>
+                  <span class="skill-pill">H3</span>
+                  <span class="skill-pill">OSMnx</span>
+                  <span class="skill-pill">PostGIS</span>
+                </div>
+              </div>
+
+              <div class="toolkit-group">
+                <span class="toolkit-label">Data &amp; Visualization</span>
+                <div class="pill-row">
+                  <span class="skill-pill">SQL</span>
+                  <span class="skill-pill">PostgreSQL</span>
+                  <span class="skill-pill">MySQL</span>
+                  <span class="skill-pill">Streamlit</span>
+                  <span class="skill-pill">Matplotlib</span>
+                  <span class="skill-pill">Power BI</span>
+                </div>
+              </div>
+
+              <div class="toolkit-group">
+                <span class="toolkit-label">Workflow</span>
+                <div class="pill-row">
+                  <span class="skill-pill">Git &amp; GitHub</span>
+                  <span class="skill-pill">Linux (WSL)</span>
+                  <span class="skill-pill">VS Code</span>
+                  <span class="skill-pill">Google Colab</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 3-Column Dark Forest-Olive Anchor Bar -->
+    <section class="pillar-band" aria-label="Core focus areas">
+      <div class="pillar-grid">
+        <a class="pillar-item" href="#writing">
+          <svg class="pillar-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span class="pillar-text">
+            <strong>Research &amp; Writing</strong>
+            <span>Essays &amp; spatial stories on Medium and Substack</span>
+          </span>
+        </a>
+
+        <a class="pillar-item" href="#poetry">
+          <svg class="pillar-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+            <line x1="16" y1="8" x2="2" y2="22" />
+            <line x1="17.5" y1="15" x2="9" y2="15" />
+          </svg>
+          <span class="pillar-text">
+            <strong>Poetry</strong>
+            <span>Quiet verse, reflections, and creative writing</span>
+          </span>
+        </a>
+
+        <a class="pillar-item" href="#contact">
+          <svg class="pillar-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18" />
+          </svg>
+          <span class="pillar-text">
+            <strong>Public-Interest Projects</strong>
+            <span>Open to collaborations, roles &amp; fellowships</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Calm Placeholders for Steps 5 & 6 (replaced one section at a time) -->
+    <section class="next-sections" aria-label="Upcoming sections">
+      <div class="next-shell">
+        <div class="next-header">
+          <p class="next-eyebrow">Coming in Steps 5 &amp; 6</p>
+          <h2>Next Sections to Build Together</h2>
+        </div>
+
+        <div class="next-grid">
+          <div class="next-card" id="projects">
+            <strong>Projects Showcase</strong>
+            <span>Filterable cards, real map screenshots, and pipeline detail drawer.</span>
+          </div>
+          <div class="next-card" id="research">
+            <strong>Research &amp; Manuscripts</strong>
+            <span>NDHS-FL federated learning audit and reproducible notes.</span>
+          </div>
+          <div class="next-card" id="skills">
+            <strong>Skills Breakdown</strong>
+            <span>Domain balance chart and tools organized by workflow.</span>
+          </div>
+          <div class="next-card" id="writing">
+            <strong>Writing &amp; Visual Stories</strong>
+            <span>Medium articles and Substack Niger Delta flare story.</span>
+          </div>
+          <div class="next-card" id="poetry">
+            <strong>Poetry Corner</strong>
+            <span>Dedicated shelf for selected poems and creative writing.</span>
+          </div>
+          <div class="next-card" id="contact">
+            <strong>Let&rsquo;s Connect</strong>
+            <span>GitHub, LinkedIn, Medium, Substack, and one-click email copy.</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Screen-reader live region for gentle interaction feedback -->
   <div class="sr-only" id="liveRegion" aria-live="polite"></div>
 </body>
 </html>
