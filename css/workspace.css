@@ -585,27 +585,32 @@
 
 /* ---------- Mobile Breakpoint (clean native app feel!) ---------- */
 @media (max-width: 780px) {
-  .bento-workspace {
+    .bento-workspace {
+    scroll-margin-top: 76px;
+    background-color: #f4f7f0;
     background-image:
       linear-gradient(
         180deg,
-        rgba(247, 249, 244, 0.96) 0%,
-        rgba(247, 249, 244, 0.72) 22%,
-        rgba(247, 249, 244, 0.36) 62%,
-        rgba(247, 249, 244, 0.04) 84%
+        #f4f7f0 0%,
+        #f4f7f0 calc(100% - 470px),
+        rgba(244, 247, 240, 0.72) calc(100% - 340px),
+        rgba(244, 247, 240, 0.08) calc(100% - 210px),
+        rgba(244, 247, 240, 0) 100%
       ),
       url('../assets/workspace-backdrop.jpeg');
-    background-size: auto 100%, cover;
-    background-position: center bottom;
+    background-size: 100% 100%, auto 490px;
+    background-position: top center, center bottom;
+    background-repeat: no-repeat, no-repeat;
   }
 
-  /* Flatten wrappers so mobile puts projects right after intro and grounds bear on the flowers */
   .bento-shell {
-    padding: 36px 14px 0;
+    padding: 72px 14px 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    min-width: 0;
   }
+
 
   .intro-col,
   .bento-mid,
