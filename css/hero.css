@@ -657,7 +657,7 @@ body.reduce-motion .pollen-layer {
 /* Crisp portrait phone framing: full cloud name + smooth sunlit sky-to-grass backdrop */
 @media (max-width: 767px) and (orientation: portrait) {
   .meadow-track {
-    height: 162svh;
+    height: 158svh;
   }
 
   .meadow-stage {
@@ -667,47 +667,49 @@ body.reduce-motion .pollen-layer {
   }
 
   .meadow-ambient-img {
-    opacity: 0.62;
-    filter: blur(22px) saturate(1.12);
+    opacity: 0.72;
+    filter: blur(26px) saturate(1.12) brightness(1.06);
   }
 
   .meadow-art-wrap {
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    margin-top: -12px;
+    aspect-ratio: 5 / 4;
+    max-height: 60svh;
+    margin-top: -8px;
   }
 
   .meadow-frame {
-    object-position: 50% 50%;
+    object-fit: cover;
+    object-position: 50% 48%;
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 0%,
-      black 8%,
-      black 92%,
+      black 14%,
+      black 86%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       transparent 0%,
-      black 8%,
-      black 92%,
+      black 14%,
+      black 86%,
       transparent 100%
     );
   }
 
   .bear-hotspot {
-    top: 60%;
-    width: 24%;
-    height: 36%;
+    top: 59%;
+    width: 28%;
+    height: 38%;
   }
 
   .stage-dots {
     right: auto;
     left: 50%;
     top: auto;
-    bottom: max(70px, calc(env(safe-area-inset-bottom) + 64px));
+    bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px));
     transform: translateX(-50%);
     flex-direction: row;
     padding: 6px 9px;
@@ -725,6 +727,7 @@ body.reduce-motion .pollen-layer {
     flex-wrap: nowrap;
     gap: 6px;
     padding: 0 12px;
+    max-width: 100%;
   }
 
   .hint-desktop { display: none; }
@@ -733,6 +736,7 @@ body.reduce-motion .pollen-layer {
   .hint-pill {
     font-size: 0.74rem;
     padding: 7px 12px;
+    max-width: calc(100% - 92px);
   }
 
   .motion-toggle {
