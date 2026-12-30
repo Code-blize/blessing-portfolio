@@ -329,18 +329,26 @@
     const x = clientX - stageRect.left;
     const y = clientY - stageRect.top;
 
-    // Keep flowers rooted in the meadow grass; tapping high in the sky releases golden wisps instead
+        // Keep flowers strictly rooted inside the meadow grass (tighter bounds + scale on portrait phones)
     const artRect = artWrap.getBoundingClientRect();
-    const grassLine = artRect.top - stageRect.top + artRect.height * 0.56;
+    const isPortraitPhone = window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
+    const grassLine = artRect.top - stageRect.top + artRect.height * (isPortraitPhone ? 0.62 : 0.56);
+    const maxY = isPortraitPhone
+      ? artRect.bottom - stageRect.top - artRect.height * 0.08
+      : stageRect.height;
 
     if (y < grassLine) {
       releaseSkyWisps(x, y);
       return;
     }
+    if (y > maxY) {
+      return;
+    }
 
     const type = FLOWER_TYPES[Math.floor(Math.random() * FLOWER_TYPES.length)];
-    const depth = Math.min(1, Math.max(0, (y - grassLine) / Math.max(80, stageRect.height - grassLine)));
-    const scale = 0.68 + depth * 0.62;
+    const depth = Math.min(1, Math.max(0, (y - grassLine) / Math.max(40, maxY - grassLine)));
+    const scale = isPortraitPhone ? 0.44 + depth * 0.24 : 0.68 + depth * 0.62;
+
 
     const bloom = document.createElement('div');
     bloom.className = 'planted-bloom';
