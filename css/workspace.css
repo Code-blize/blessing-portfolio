@@ -1,12 +1,22 @@
 /* =========================================================
-   Obasi-Uzoma Blessing — Workspace, Research & Portfolio Styles
-   Sunlit 3-column bento + full editorial sections + mobile polish
+   Obasi-Uzoma Blessing — Workspace, Research & Poetry Styles (?v=4)
+   Broad Data Scientist & Applied AI/ML Researcher positioning
    ========================================================= */
 
-/* Slight desktop navbar adjustment so 7 clean links stay comfortable */
-@media (min-width: 821px) and (max-width: 1120px) {
+/* Switch navbar to clean hamburger menu before 7 links crowd tablets/laptops */
+@media (max-width: 1080px) {
+  .site-header .nav-links,
+  .site-header .nav-cta {
+    display: none;
+  }
+  .site-header .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1081px) and (max-width: 1220px) {
   .nav-links {
-    gap: 14px;
+    gap: 15px;
   }
   .nav-links a {
     font-size: 0.84rem;
@@ -52,7 +62,7 @@ body.modal-open {
   scroll-margin-top: 84px;
 }
 
-/* Column 1: Intro + Bottom-Left Bear */
+/* Column 1: Identity + Bear */
 .intro-col {
   display: flex;
   flex-direction: column;
@@ -71,18 +81,18 @@ body.modal-open {
   margin: 0 0 14px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(31, 77, 58, 0.14);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   color: var(--forest);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .intro-copy h1 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: var(--font-serif);
   font-size: clamp(1.92rem, 3vw, 2.55rem);
   font-weight: 600;
@@ -92,15 +102,15 @@ body.modal-open {
 }
 
 .intro-tagline {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: #21372b;
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--forest);
 }
 
 .intro-bio {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   max-width: 39ch;
   font-size: 0.86rem;
   line-height: 1.58;
@@ -128,7 +138,7 @@ body.modal-open {
   white-space: nowrap;
   cursor: pointer;
   border: 0;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-primary {
@@ -194,8 +204,8 @@ body.modal-open {
   position: relative;
   padding: 20px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
     0 12px 32px rgba(24, 48, 34, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -243,16 +253,30 @@ body.modal-open {
 
 .about-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-columns: minmax(0, 1fr) 128px;
   gap: 16px;
   align-items: center;
 }
 
 .about-copy p {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 0.82rem;
   line-height: 1.56;
   color: #3f5246;
+}
+
+.about-quote {
+  margin: 0 0 12px !important;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.82rem !important;
+  color: var(--forest) !important;
+}
+
+.about-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .pill-btn {
@@ -264,7 +288,7 @@ body.modal-open {
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(31, 77, 58, 0.18);
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--forest);
   text-decoration: none;
@@ -283,7 +307,7 @@ body.modal-open {
   border: 0;
   background: none;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 600;
   color: var(--forest);
   cursor: pointer;
@@ -297,7 +321,7 @@ body.modal-open {
 
 .topo-square {
   width: 100%;
-  aspect-ratio: 1 / 0.88;
+  aspect-ratio: 1 / 0.9;
   border-radius: 12px;
   background: linear-gradient(135deg, #f2f6ee 0%, #e4ede0 100%);
   border: 1px solid rgba(31, 77, 58, 0.1);
@@ -351,18 +375,18 @@ body.modal-open {
   position: absolute;
   top: 7px;
   left: 7px;
-  font-size: 0.59rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   color: var(--forest);
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.12);
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
 }
 
 .spotlight-body {
-  padding: 10px 10px 11px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -371,7 +395,7 @@ body.modal-open {
 
 .spotlight-body h3 {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 700;
   line-height: 1.28;
   color: var(--ink);
@@ -379,7 +403,7 @@ body.modal-open {
 
 .spotlight-body p {
   margin: 0;
-  font-size: 0.71rem;
+  font-size: 0.7rem;
   line-height: 1.42;
   color: var(--ink-soft);
   flex: 1;
@@ -406,7 +430,7 @@ body.modal-open {
   text-underline-offset: 2px;
 }
 
-/* Right Column: Core Domains + Compact Toolkit */
+/* Right Column: Core Domains + Compact Expertise */
 .domain-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -420,7 +444,7 @@ body.modal-open {
   border: 1px solid rgba(31, 77, 58, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .domain-icon {
@@ -440,7 +464,7 @@ body.modal-open {
 }
 
 .domain-tile span {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   color: var(--ink-soft);
   line-height: 1.3;
 }
@@ -449,25 +473,20 @@ body.modal-open {
   flex: 1;
 }
 
-.toolkit-list {
+.toolkit-chips {
   display: flex;
-  flex-direction: column;
-  gap: 11px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.toolkit-item strong {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-
-.toolkit-item span {
-  display: block;
-  font-size: 0.74rem;
-  line-height: 1.44;
-  color: var(--ink-soft);
+.toolkit-chips span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(244, 248, 241, 0.95);
+  border: 1px solid rgba(31, 77, 58, 0.1);
+  color: #274133;
 }
 
 /* ---------- Translucent Dark Olive Anchor Bar ---------- */
@@ -537,7 +556,7 @@ body.modal-open {
   line-height: 1.35;
 }
 
-/* ---------- Editorial Portfolio Sections Below Bento ---------- */
+/* ---------- Editorial Portfolio Sections ---------- */
 .section-band {
   position: relative;
   z-index: 15;
@@ -563,7 +582,7 @@ body.modal-open {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .section-eyebrow {
@@ -587,19 +606,17 @@ body.modal-open {
 
 .section-lead {
   margin: 0;
-  max-width: 64ch;
+  max-width: 66ch;
   font-size: 0.94rem;
   line-height: 1.6;
   color: var(--ink-soft);
 }
 
-/* Filter Bar */
+/* Filter Row */
 .filter-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 10px;
   margin-bottom: 22px;
 }
 
@@ -610,13 +627,13 @@ body.modal-open {
 }
 
 .filter-pill {
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(31, 77, 58, 0.16);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--ink-soft);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -642,11 +659,11 @@ body.modal-open {
   color: var(--ink-soft);
 }
 
-/* Status Badges */
+/* Badges */
 .status-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   padding: 4px 9px;
@@ -680,7 +697,13 @@ body.modal-open {
   border-color: rgba(45, 76, 59, 0.16);
 }
 
-/* 8-Card Filterable Project Grid */
+.private-note {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* Project Grid */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -691,7 +714,7 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.1);
   box-shadow: 0 8px 24px rgba(24, 48, 34, 0.05);
   overflow: hidden;
@@ -713,7 +736,6 @@ body.modal-open {
   display: block;
   width: 100%;
   aspect-ratio: 320 / 150;
-  object-fit: cover;
 }
 
 .proj-media .status-badge {
@@ -731,7 +753,7 @@ body.modal-open {
 
 .proj-meta {
   margin: 0 0 6px;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -741,7 +763,7 @@ body.modal-open {
 .proj-body h3 {
   margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   font-weight: 600;
   line-height: 1.24;
   color: var(--ink);
@@ -749,7 +771,7 @@ body.modal-open {
 
 .proj-summary {
   margin: 0 0 10px;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   line-height: 1.56;
   color: var(--ink-soft);
 }
@@ -759,7 +781,7 @@ body.modal-open {
   padding: 7px 11px;
   border-radius: 10px;
   background: #f2f6ee;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 600;
   color: var(--forest);
 }
@@ -796,6 +818,7 @@ body.modal-open {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  align-items: center;
 }
 
 .proj-ext-links a {
@@ -811,9 +834,13 @@ body.modal-open {
   text-underline-offset: 2px;
 }
 
-/* Additional Analytical Projects Table */
+/* Complete Archive Table */
 .sub-block {
-  margin-top: 38px;
+  margin-top: 40px;
+}
+
+.sub-block[hidden] {
+  display: none;
 }
 
 .sub-block h3 {
@@ -826,7 +853,7 @@ body.modal-open {
 
 .table-card {
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.1);
   overflow-x: auto;
 }
@@ -834,20 +861,20 @@ body.modal-open {
 .clean-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 520px;
+  min-width: 600px;
 }
 
 .clean-table th,
 .clean-table td {
   text-align: left;
   padding: 13px 18px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   border-bottom: 1px solid rgba(31, 77, 58, 0.08);
   vertical-align: top;
 }
 
 .clean-table th {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -864,11 +891,21 @@ body.modal-open {
   font-weight: 600;
 }
 
+.archive-sub {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--sage);
+}
+
+.archive-links-cell {
+  white-space: nowrap;
+}
+
 .clean-table a {
   color: var(--forest);
   font-weight: 600;
+  font-size: 0.78rem;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .clean-table a:hover,
@@ -877,21 +914,22 @@ body.modal-open {
   text-underline-offset: 2px;
 }
 
-/* ---------- Research Profile & 5 Interest Pillars ---------- */
+/* ---------- Research Profile & 5 Pillars ---------- */
 .research-banner {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.8fr);
   gap: 20px;
   padding: 24px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.12);
   box-shadow: 0 10px 26px rgba(24, 48, 34, 0.06);
   margin-bottom: 24px;
 }
 
 .manuscript-tag {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
@@ -964,7 +1002,7 @@ body.modal-open {
 .interest-card {
   padding: 18px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(31, 77, 58, 0.09);
 }
 
@@ -999,7 +1037,7 @@ body.modal-open {
 .skill-group {
   padding: 20px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.1);
 }
 
@@ -1046,7 +1084,7 @@ body.modal-open {
 .cert-panel {
   padding: 20px 22px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.1);
 }
 
@@ -1135,18 +1173,18 @@ body.modal-open {
   white-space: nowrap;
 }
 
-/* ---------- Scientific & Technical Writing ---------- */
+/* ---------- Writing, StoryMaps & Poetry ---------- */
 .writing-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .writing-card {
   padding: 22px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(31, 77, 58, 0.1);
   display: flex;
   flex-direction: column;
@@ -1170,24 +1208,113 @@ body.modal-open {
   flex: 1;
 }
 
-.topics-box {
-  padding: 18px 20px;
-  border-radius: 18px;
-  background: #eff4eb;
-  border: 1px solid rgba(31, 77, 58, 0.09);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.storymap-strip {
+  margin-bottom: 32px;
 }
 
-.topics-box strong {
-  font-size: 0.84rem;
+.storymap-strip h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
-/* ---------- Contact & Calm Forest Footer ---------- */
+.storymap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.storymap-tile {
+  padding: 16px;
+  border-radius: 16px;
+  background: #f1f6ee;
+  border: 1px solid rgba(31, 77, 58, 0.11);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.storymap-tile:hover,
+.storymap-tile:focus-visible {
+  transform: translateY(-2px);
+  background: #fff;
+  border-color: var(--forest);
+}
+
+.storymap-tile small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.storymap-tile strong {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  flex: 1;
+}
+
+.storymap-tile span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* Warm Botanical Parchment Poetry Card */
+.poem-panel {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 48px);
+  border-radius: 24px;
+  background: #fbfaf4;
+  border: 1px solid rgba(111, 143, 119, 0.25);
+  border-left: 5px solid #6f8f77;
+  box-shadow: 0 14px 36px rgba(28, 48, 34, 0.07);
+  scroll-margin-top: 90px;
+}
+
+.poem-panel header {
+  margin-bottom: 24px;
+}
+
+.poem-panel h3 {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.poem-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--sage);
+  font-style: italic;
+}
+
+.poem-stanzas {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.poem-stanzas p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.72;
+  color: #27372d;
+}
+
+/* ---------- Contact & Forest Footer ---------- */
 .contact-band {
   position: relative;
   z-index: 15;
@@ -1204,7 +1331,7 @@ body.modal-open {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
   padding-bottom: 38px;
@@ -1229,6 +1356,12 @@ body.modal-open {
   font-size: 0.94rem;
   line-height: 1.62;
   color: #d8e4d4;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .contact-list {
@@ -1257,7 +1390,7 @@ body.modal-open {
 }
 
 .contact-tile small {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1265,36 +1398,38 @@ body.modal-open {
 }
 
 .contact-tile span {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   word-break: break-word;
 }
 
-.contact-tile--slot[hidden] {
-  display: none;
+.contact-tile--wide {
+  grid-column: 1 / -1;
 }
 
 .contact-slot-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .contact-slot-row a {
   color: #fff;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  word-break: break-all;
 }
 
 .mini-copy-btn {
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1309,7 +1444,7 @@ body.modal-open {
   color: #b7c8b6;
 }
 
-/* ---------- Project Methodology Modal (sits above butterflies z-index 45) ---------- */
+/* ---------- Modal ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1375,7 +1510,7 @@ body.modal-open {
 .modal-head h3 {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2.3vw, 1.56rem);
+  font-size: clamp(1.24rem, 2.3vw, 1.54rem);
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
@@ -1407,7 +1542,7 @@ body.modal-open {
 .modal-metric strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--forest);
 }
 
@@ -1492,6 +1627,7 @@ body.modal-open {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .storymap-grid,
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1622,13 +1758,8 @@ body.modal-open {
   }
 
   .about-inner {
-    grid-template-columns: minmax(0, 1fr) 92px;
+    grid-template-columns: minmax(0, 1fr) 90px;
     gap: 12px;
-  }
-
-  .about-copy p {
-    font-size: 0.81rem;
-    margin-bottom: 10px;
   }
 
   .domains-card {
@@ -1644,12 +1775,6 @@ body.modal-open {
   .toolkit-card {
     order: 5;
     padding: 16px;
-  }
-
-  .toolkit-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
   }
 
   .intro-bear-wrap {
@@ -1698,8 +1823,13 @@ body.modal-open {
   .interest-grid,
   .skills-grid,
   .writing-grid,
+  .storymap-grid,
   .contact-list {
     grid-template-columns: 1fr;
+  }
+
+  .poem-panel {
+    padding: 24px 20px;
   }
 
   .modal-backdrop {
@@ -1727,8 +1857,7 @@ body.modal-open {
 
 @media (max-width: 360px) {
   .intro-actions,
-  .about-inner,
-  .toolkit-list {
+  .about-inner {
     grid-template-columns: 1fr;
   }
 
