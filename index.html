@@ -27,8 +27,20 @@
     rel="stylesheet"
   />
 
+  <!-- Zero-flash theme init: runs before CSS paints -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/hero.css?v=4" />
   <link rel="stylesheet" href="css/workspace.css?v=4" />
+  <link rel="stylesheet" href="css/theme-sunset.css?v=1" />
+  <script src="js/theme.js?v=1" defer></script>
   <script src="js/meadow.js?v=4" defer></script>
   <script src="js/butterflies.js?v=4" defer></script>
   <script src="js/portfolio.js?v=4" defer></script>
@@ -63,6 +75,18 @@
       </ul>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-pressed="false"
+          aria-label="Switch to sunset dark mode"
+          title="Toggle sunset dark mode"
+        >
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">&#9728;</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">&#9790;</span>
+        </button>
+
         <a class="nav-cta" href="#contact">
           Let&rsquo;s Connect <span aria-hidden="true">&rarr;</span>
         </a>

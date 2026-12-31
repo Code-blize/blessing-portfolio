@@ -1,0 +1,632 @@
+/* =========================================================
+   Obasi-Uzoma Blessing — Sunset Dusk Dark Theme
+   Loaded after hero.css & workspace.css (light mode untouched)
+   ========================================================= */
+
+/* ---------- Theme Toggle Button (visible in Light & Dark) ---------- */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 77, 58, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: #fff;
+  border-color: var(--forest);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Light mode shows moon (click for sunset); Dark mode shows sun (click for daylight) */
+.theme-toggle .theme-icon--sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: rgba(44, 31, 39, 0.9);
+  border-color: rgba(244, 178, 122, 0.28);
+  color: #f4a261;
+}
+
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .theme-toggle:focus-visible {
+  background: rgba(62, 42, 52, 0.95);
+  border-color: #f4a261;
+}
+
+[data-theme="dark"] .theme-toggle .theme-icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .theme-icon--sun {
+  display: block;
+}
+
+/* ---------- Smooth "Sun Setting" Fade on Manual Toggle ---------- */
+/* Intentionally excludes transform/opacity so roaming butterflies stay 60fps */
+html.theme-transitioning body,
+html.theme-transitioning .nav-pill,
+html.theme-transitioning .mobile-nav,
+html.theme-transitioning .meadow-stage,
+html.theme-transitioning .meadow-frame,
+html.theme-transitioning .meadow-ambient-img,
+html.theme-transitioning .meadow-bottom-fade,
+html.theme-transitioning .bento-workspace,
+html.theme-transitioning .bento-card,
+html.theme-transitioning .pillar-band,
+html.theme-transitioning .section-band,
+html.theme-transitioning .proj-card,
+html.theme-transitioning .spotlight-card,
+html.theme-transitioning .research-banner,
+html.theme-transitioning .interest-card,
+html.theme-transitioning .skill-group,
+html.theme-transitioning .edu-card,
+html.theme-transitioning .exp-card,
+html.theme-transitioning .cert-panel,
+html.theme-transitioning .writing-card,
+html.theme-transitioning .storymap-tile,
+html.theme-transitioning .poem-panel,
+html.theme-transitioning .contact-band,
+html.theme-transitioning .table-card,
+html.theme-transitioning .modal-dialog,
+html.theme-transitioning .planted-bloom {
+  transition:
+    background-color 0.6s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.55s ease,
+    filter 0.7s ease !important;
+}
+
+/* ---------- Sunset Dusk Design Tokens ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --forest: #f4a261;
+  --forest-hover: #f7b77e;
+  --sage: #d9a480;
+  --cream: #161016;
+  --ink: #f7ede4;
+  --ink-soft: #cab6aa;
+  --frost-bg: rgba(28, 19, 26, 0.78);
+  --frost-border: rgba(244, 178, 122, 0.18);
+  --frost-shadow: 0 12px 34px rgba(8, 4, 10, 0.48);
+  --sky-top: #1a1222;
+  --grass-deep: #1b1713;
+  --rose: #e8a3a8;
+}
+
+/* Dark text on warm amber primary buttons/pills for crisp contrast */
+[data-theme="dark"] .skip-link,
+[data-theme="dark"] .nav-cta,
+[data-theme="dark"] .mobile-nav .mobile-nav-cta,
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .filter-pill.is-active {
+  color: #1a1116;
+}
+
+[data-theme="dark"] .btn-primary {
+  box-shadow: 0 10px 24px rgba(244, 162, 97, 0.24);
+}
+
+/* ---------- Floating Header & Mobile Menu ---------- */
+[data-theme="dark"] .site-header.is-scrolled .nav-pill {
+  background: rgba(24, 16, 23, 0.92);
+  box-shadow: 0 14px 36px rgba(6, 3, 9, 0.56);
+}
+
+[data-theme="dark"] .menu-toggle {
+  background: rgba(44, 31, 39, 0.88);
+  border-color: rgba(244, 178, 122, 0.22);
+}
+
+[data-theme="dark"] .mobile-nav {
+  background: rgba(28, 19, 26, 0.96);
+  border-color: rgba(244, 178, 122, 0.2);
+  box-shadow: 0 20px 44px rgba(6, 3, 9, 0.62);
+}
+
+[data-theme="dark"] .mobile-nav a:hover,
+[data-theme="dark"] .mobile-nav a:focus-visible {
+  background: rgba(244, 162, 97, 0.12);
+}
+
+/* ---------- Hero: Daylight Meadow -> Sunset Afterglow ---------- */
+[data-theme="dark"] .meadow-stage {
+  background: linear-gradient(
+    180deg,
+    #171124 0%,
+    #3a1f36 34%,
+    #873a48 64%,
+    #c96c3f 84%,
+    #231820 100%
+  );
+}
+
+[data-theme="dark"] .meadow-ambient-img {
+  filter: blur(28px) brightness(0.42) saturate(1.1) sepia(0.28) hue-rotate(-18deg);
+}
+
+[data-theme="dark"] .meadow-frame {
+  filter: brightness(0.66) contrast(1.07) saturate(1.06) sepia(0.18) hue-rotate(-10deg);
+}
+
+/* Full-stage sunset wash (sits behind pollen, flowers, bear button & nav chrome) */
+[data-theme="dark"] .meadow-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 16, 40, 0.5) 0%,
+    rgba(92, 34, 58, 0.22) 42%,
+    rgba(214, 106, 56, 0.14) 64%,
+    rgba(22, 16, 22, 0.42) 100%
+  );
+}
+
+[data-theme="dark"] .meadow-sun-glow {
+  background: radial-gradient(
+    circle at 74% 38%,
+    rgba(255, 190, 118, 0.36) 0%,
+    rgba(224, 104, 72, 0.18) 28%,
+    rgba(224, 104, 72, 0) 58%
+  );
+}
+
+[data-theme="dark"] .meadow-top-vignette {
+  background: linear-gradient(180deg, rgba(20, 12, 30, 0.52) 0%, rgba(20, 12, 30, 0) 100%);
+}
+
+[data-theme="dark"] .meadow-bottom-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 16, 22, 0) 0%,
+    rgba(22, 16, 22, 0.44) 62%,
+    rgba(22, 16, 22, 0.98) 100%
+  );
+}
+
+/* Dusk pollen motes & dimmed planted wildflowers */
+[data-theme="dark"] .pollen-mote {
+  background: radial-gradient(circle, rgba(255, 234, 178, 0.92) 0%, rgba(244, 162, 97, 0.35) 60%, transparent 100%);
+  box-shadow: 0 0 6px rgba(244, 162, 97, 0.45);
+}
+
+[data-theme="dark"] .pollen-burst {
+  background: radial-gradient(circle, #fff3c4 0%, rgba(244, 162, 97, 0.5) 65%, transparent 100%);
+}
+
+[data-theme="dark"] .planted-bloom {
+  filter: brightness(0.74) saturate(0.95) sepia(0.14) drop-shadow(0 6px 12px rgba(10, 6, 12, 0.45));
+}
+
+/* Hero frosted controls */
+[data-theme="dark"] .stage-dots,
+[data-theme="dark"] .hint-pill,
+[data-theme="dark"] .motion-toggle {
+  background: rgba(28, 19, 26, 0.82);
+  border-color: rgba(244, 178, 122, 0.2);
+  box-shadow: 0 10px 24px rgba(6, 3, 9, 0.46);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .stage-dot {
+  background: rgba(244, 178, 122, 0.3);
+}
+
+[data-theme="dark"] .stage-dot.is-active {
+  background: #f4a261;
+}
+
+[data-theme="dark"] .bloom-clear {
+  background: rgba(244, 162, 97, 0.16);
+}
+
+[data-theme="dark"] .motion-toggle {
+  color: var(--ink-soft);
+}
+
+/* ---------- Bento Workspace over Sunset Meadow Backdrop ---------- */
+[data-theme="dark"] .bento-workspace {
+  background-color: #161016;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(22, 16, 22, 0.96) 0%,
+      rgba(28, 19, 28, 0.84) 22%,
+      rgba(46, 25, 36, 0.7) 58%,
+      rgba(26, 17, 24, 0.74) 100%
+    ),
+    url('../assets/workspace-backdrop.jpeg');
+}
+
+[data-theme="dark"] .intro-eyebrow {
+  background: rgba(38, 27, 34, 0.88);
+  border-color: rgba(244, 178, 122, 0.22);
+}
+
+[data-theme="dark"] .intro-bio,
+[data-theme="dark"] .about-copy p {
+  color: #cab6aa;
+}
+
+[data-theme="dark"] .about-quote {
+  color: #f4a261 !important;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .pill-btn {
+  background: rgba(44, 31, 39, 0.86);
+  border-color: rgba(244, 178, 122, 0.24);
+  color: #f4a261;
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .btn-secondary:focus-visible,
+[data-theme="dark"] .pill-btn:hover,
+[data-theme="dark"] .pill-btn:focus-visible {
+  background: rgba(62, 42, 52, 0.96);
+  border-color: #f4a261;
+}
+
+[data-theme="dark"] .intro-bear {
+  filter: brightness(0.82) contrast(1.06) sepia(0.14)
+    drop-shadow(0 12px 24px rgba(10, 6, 12, 0.56))
+    drop-shadow(0 0 18px rgba(244, 162, 97, 0.16));
+}
+
+[data-theme="dark"] .bento-card {
+  background: rgba(34, 24, 31, 0.84);
+  border-color: rgba(244, 178, 122, 0.16);
+  box-shadow:
+    0 12px 32px rgba(6, 3, 9, 0.42),
+    inset 0 1px 0 rgba(255, 224, 198, 0.06);
+}
+
+/* Recolor inline topographic SVG inside About card */
+[data-theme="dark"] .topo-square {
+  background: linear-gradient(135deg, #281d25 0%, #1e151c 100%);
+  border-color: rgba(244, 178, 122, 0.16);
+}
+
+[data-theme="dark"] .topo-square path {
+  stroke: #e8a57a;
+}
+
+[data-theme="dark"] .topo-square ellipse {
+  stroke: #f4a261;
+}
+
+[data-theme="dark"] .topo-square circle[fill] {
+  fill: #f4a261;
+}
+
+[data-theme="dark"] .topo-square circle:not([fill]) {
+  stroke: #e8a3a8;
+}
+
+/* Spotlight & Project Cards */
+[data-theme="dark"] .spotlight-card {
+  background: rgba(42, 30, 38, 0.92);
+  border-color: rgba(244, 178, 122, 0.14);
+}
+
+[data-theme="dark"] .spotlight-card:hover {
+  border-color: rgba(244, 178, 122, 0.34);
+  box-shadow: 0 10px 24px rgba(6, 3, 9, 0.46);
+}
+
+[data-theme="dark"] .spotlight-thumb svg,
+[data-theme="dark"] .proj-media svg {
+  border-bottom-color: rgba(244, 178, 122, 0.12);
+  filter: brightness(0.84) contrast(1.04) saturate(0.95);
+}
+
+[data-theme="dark"] .spotlight-badge {
+  background: rgba(28, 19, 26, 0.92);
+  border-color: rgba(244, 178, 122, 0.24);
+}
+
+[data-theme="dark"] .domain-tile {
+  background: rgba(44, 31, 39, 0.88);
+  border-color: rgba(244, 178, 122, 0.12);
+}
+
+[data-theme="dark"] .domain-icon {
+  background: rgba(244, 162, 97, 0.14);
+}
+
+[data-theme="dark"] .toolkit-chips span,
+[data-theme="dark"] .chip-cloud span {
+  background: #2c1f27;
+  border-color: rgba(244, 178, 122, 0.16);
+  color: #ebd9cd;
+}
+
+/* Translucent Sunset Anchor Bar */
+[data-theme="dark"] .pillar-band {
+  background: rgba(28, 19, 26, 0.88);
+  border-top-color: rgba(244, 178, 122, 0.22);
+}
+
+[data-theme="dark"] .pillar-item + .pillar-item {
+  border-left-color: rgba(244, 178, 122, 0.14);
+}
+
+[data-theme="dark"] .pillar-item:hover,
+[data-theme="dark"] .pillar-item:focus-visible {
+  background: rgba(244, 162, 97, 0.08);
+}
+
+[data-theme="dark"] .pillar-icon {
+  background: rgba(244, 162, 97, 0.14);
+  color: #f4a261;
+}
+
+[data-theme="dark"] .pillar-text strong {
+  color: #f7ede4;
+}
+
+[data-theme="dark"] .pillar-text span {
+  color: #cbb6a9;
+}
+
+/* ---------- Editorial Portfolio Sections ---------- */
+[data-theme="dark"] .section-band--alt {
+  background: #1d151c;
+  border-top-color: rgba(244, 178, 122, 0.1);
+  border-bottom-color: rgba(244, 178, 122, 0.1);
+}
+
+[data-theme="dark"] .filter-pill {
+  background: #251a22;
+  border-color: rgba(244, 178, 122, 0.2);
+  color: var(--ink-soft);
+}
+
+[data-theme="dark"] .filter-pill:hover,
+[data-theme="dark"] .filter-pill:focus-visible {
+  border-color: #f4a261;
+  color: #f4a261;
+}
+
+/* Status Badges */
+[data-theme="dark"] .status-badge {
+  background: rgba(28, 19, 26, 0.92);
+  color: #f4a261;
+}
+
+[data-theme="dark"] .status-badge--live {
+  background: rgba(46, 110, 78, 0.3);
+  color: #9be0b5;
+  border-color: rgba(155, 224, 181, 0.24);
+}
+
+[data-theme="dark"] .status-badge--research {
+  background: rgba(88, 96, 148, 0.32);
+  color: #c7d2fe;
+  border-color: rgba(199, 210, 254, 0.24);
+}
+
+[data-theme="dark"] .status-badge--progress {
+  background: rgba(180, 102, 46, 0.3);
+  color: #f8c493;
+  border-color: rgba(248, 196, 147, 0.26);
+}
+
+[data-theme="dark"] .status-badge--done {
+  background: rgba(94, 118, 98, 0.28);
+  color: #cbe0cb;
+  border-color: rgba(203, 224, 203, 0.22);
+}
+
+/* Cards, Archive Table, Research, Skills, Experience, Writing */
+[data-theme="dark"] .proj-card,
+[data-theme="dark"] .table-card,
+[data-theme="dark"] .research-banner,
+[data-theme="dark"] .interest-card,
+[data-theme="dark"] .skill-group,
+[data-theme="dark"] .edu-card,
+[data-theme="dark"] .exp-card,
+[data-theme="dark"] .cert-panel,
+[data-theme="dark"] .writing-card {
+  background: #231920;
+  border-color: rgba(244, 178, 122, 0.14);
+  box-shadow: 0 10px 28px rgba(6, 3, 9, 0.34);
+}
+
+[data-theme="dark"] .proj-card:hover {
+  border-color: rgba(244, 178, 122, 0.32);
+  box-shadow: 0 14px 32px rgba(6, 3, 9, 0.48);
+}
+
+[data-theme="dark"] .proj-highlight {
+  background: #2f212a;
+}
+
+[data-theme="dark"] .proj-tags span {
+  background: #2b1f27;
+  border-color: rgba(244, 178, 122, 0.14);
+  color: #e4d1c4;
+}
+
+[data-theme="dark"] .proj-footer,
+[data-theme="dark"] .cert-list li,
+[data-theme="dark"] .clean-table th,
+[data-theme="dark"] .clean-table td {
+  border-color: rgba(244, 178, 122, 0.12);
+}
+
+[data-theme="dark"] .clean-table th {
+  background: #2b1e27;
+}
+
+[data-theme="dark"] .orcid-card {
+  background: #2b1f27;
+  border-color: rgba(244, 178, 122, 0.16);
+}
+
+[data-theme="dark"] .cert-year {
+  background: #2f212a;
+}
+
+[data-theme="dark"] .storymap-tile {
+  background: #241921;
+  border-color: rgba(244, 178, 122, 0.14);
+}
+
+[data-theme="dark"] .storymap-tile:hover,
+[data-theme="dark"] .storymap-tile:focus-visible {
+  background: #30212b;
+  border-color: #f4a261;
+}
+
+/* Candlelit Sunset Poetry Card */
+[data-theme="dark"] .poem-panel {
+  background: #21171f;
+  border-color: rgba(244, 178, 122, 0.22);
+  border-left: 5px solid #e8a3a8;
+  box-shadow: 0 14px 36px rgba(6, 3, 9, 0.44);
+}
+
+[data-theme="dark"] .poem-stanzas p {
+  color: #f3e8de;
+}
+
+/* Contact & Footer */
+[data-theme="dark"] .contact-band {
+  background: linear-gradient(180deg, #211520 0%, #120c13 100%);
+  color: #f6ebe2;
+}
+
+[data-theme="dark"] .contact-grid {
+  border-bottom-color: rgba(244, 178, 122, 0.16);
+}
+
+[data-theme="dark"] .contact-band .section-eyebrow,
+[data-theme="dark"] .contact-tile small {
+  color: #e6b48e;
+}
+
+[data-theme="dark"] .contact-copy {
+  color: #d6c3b6;
+}
+
+[data-theme="dark"] .contact-tile {
+  background: rgba(255, 224, 198, 0.06);
+  border-color: rgba(244, 178, 122, 0.16);
+  color: #f7ede4;
+}
+
+[data-theme="dark"] .contact-tile:hover,
+[data-theme="dark"] .contact-tile:focus-visible {
+  background: rgba(244, 162, 97, 0.14);
+  border-color: rgba(244, 178, 122, 0.34);
+}
+
+[data-theme="dark"] .mini-copy-btn {
+  border-color: rgba(244, 178, 122, 0.36);
+  background: rgba(244, 162, 97, 0.14);
+}
+
+[data-theme="dark"] .site-footer {
+  color: #bca69a;
+}
+
+/* ---------- Modal ---------- */
+[data-theme="dark"] .modal-backdrop {
+  background: rgba(10, 6, 12, 0.72);
+}
+
+[data-theme="dark"] .modal-dialog {
+  background: #221820;
+  border-color: rgba(244, 178, 122, 0.2);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56);
+}
+
+[data-theme="dark"] .modal-close {
+  background: #2e212a;
+  border-color: rgba(244, 178, 122, 0.22);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .modal-question {
+  color: #e4cfc2;
+}
+
+[data-theme="dark"] .modal-metric {
+  background: #2c1f28;
+  border-color: rgba(244, 178, 122, 0.14);
+}
+
+[data-theme="dark"] .modal-note {
+  background: rgba(180, 102, 46, 0.18);
+  border-color: rgba(244, 162, 97, 0.26);
+  color: #f6cca4;
+}
+
+/* ---------- Mobile Overrides (keeps portrait hero & bottom flowers seamless) ---------- */
+@media (max-width: 767px) and (orientation: portrait) {
+  [data-theme="dark"] .meadow-ambient-img {
+    opacity: 0.78;
+    filter: blur(26px) brightness(0.42) saturate(1.12) sepia(0.28) hue-rotate(-18deg);
+  }
+}
+
+@media (max-width: 780px) {
+  [data-theme="dark"] .bento-workspace {
+    background-color: #161016;
+    background-image:
+      linear-gradient(
+        180deg,
+        #161016 0%,
+        #161016 calc(100% - 470px),
+        rgba(22, 16, 22, 0.86) calc(100% - 340px),
+        rgba(38, 22, 32, 0.68) calc(100% - 210px),
+        rgba(26, 17, 24, 0.66) 100%
+      ),
+      url('../assets/workspace-backdrop.jpeg');
+    background-size: 100% 100%, auto 490px;
+    background-position: top center, center bottom;
+    background-repeat: no-repeat, no-repeat;
+  }
+
+  [data-theme="dark"] .pillar-item + .pillar-item {
+    border-left: 0;
+    border-top-color: rgba(244, 178, 122, 0.14);
+  }
+}
+
+/* Keep printed / saved PDF pages clean black-on-white */
+@media print {
+  [data-theme="dark"] {
+    color-scheme: light;
+    --forest: #1f4d3a;
+    --cream: #ffffff;
+    --ink: #111111;
+    --ink-soft: #333333;
+  }
+  .theme-toggle,
+  .butterfly-sky {
+    display: none !important;
+  }
+}
