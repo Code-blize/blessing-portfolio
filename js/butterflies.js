@@ -1,7 +1,7 @@
 /* =========================================================
-   Obasi-Uzoma Blessing — Ambient Meadow Butterflies
-   - 5 butterflies in the sunlit meadow hero (4 on mobile)
-   - 3 calmer, softer ones keep drifting while reading (2 on mobile)
+   Obasi-Uzoma Blessing — Ambient Butterflies -> Sunset Fireflies
+   - Daylight: 5 butterflies in hero (4 mobile), 3 calmer while reading (2 mobile)
+   - Sunset dark mode: same roamers morph into soft pulsing fireflies
    - Auto-syncs with Motion: On/Off toggle & reduced-motion
    ========================================================= */
 (() => {
@@ -13,6 +13,12 @@
     { outer: '#e6b84c', inner: '#fae49c', body: '#5c4616' }, // buttercup gold
     { outer: '#f2eee4', inner: '#d9d3c3', body: '#4a473e' }, // meadow cream
     { outer: '#9b82c7', inner: '#d8cbee', body: '#43355c' }  // soft lavender
+  ];
+
+  const FIREFLY_PALETTES = [
+    { core: '#fff7c2', mid: 'rgba(255, 209, 102, 0.92)', outer: 'rgba(244, 140, 44, 0.44)' }, // honey gold
+    { core: '#fff1d0', mid: 'rgba(244, 162, 97, 0.9)',   outer: 'rgba(217, 106, 56, 0.42)' }, // sunset amber
+    { core: '#f6ffc7', mid: 'rgba(220, 232, 118, 0.85)', outer: 'rgba(186, 178, 56, 0.36)' }  // classic meadow firefly
   ];
 
   const style = document.createElement('style');
@@ -41,6 +47,25 @@
       width: 100%;
       height: 100%;
       overflow: visible;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.5s ease, transform 0.55s ease;
+    }
+    .ffly-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--ffly-size, 7px);
+      height: var(--ffly-size, 7px);
+      border-radius: 999px;
+      background: var(--ffly-core, #fff7c2);
+      box-shadow:
+        0 0 9px 2px var(--ffly-mid, rgba(255, 209, 102, 0.92)),
+        0 0 26px 8px var(--ffly-outer, rgba(244, 140, 44, 0.44));
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      pointer-events: none;
     }
     .bfly-wing-l,
     .bfly-wing-r {
@@ -51,6 +76,21 @@
     .bfly-wing-r {
       animation-name: bflyFlapR;
     }
+
+    /* Sunset Dark Mode: morph butterfly wings -> glowing firefly orb */
+    [data-theme="dark"] .bfly {
+      filter: none;
+    }
+    [data-theme="dark"] .bfly svg {
+      opacity: 0;
+      transform: scale(0.15);
+    }
+    [data-theme="dark"] .ffly-glow {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      animation: fflyBlink var(--blink-dur, 3.2s) ease-in-out var(--blink-delay, 0s) infinite;
+    }
+
     @keyframes bflyFlapL {
       0%   { transform: scaleX(1) rotate(-3deg); }
       100% { transform: scaleX(0.24) rotate(8deg); }
@@ -59,8 +99,15 @@
       0%   { transform: scaleX(1) rotate(3deg); }
       100% { transform: scaleX(0.24) rotate(-8deg); }
     }
+    @keyframes fflyBlink {
+      0%, 100% { opacity: 0.22; transform: translate(-50%, -50%) scale(0.68); }
+      45%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.28); }
+      65%      { opacity: 0.86; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
     body.reduce-motion .bfly-wing-l,
-    body.reduce-motion .bfly-wing-r {
+    body.reduce-motion .bfly-wing-r,
+    body.reduce-motion .ffly-glow {
       animation-play-state: paused !important;
     }
     body.reduce-motion .butterfly-sky {
@@ -80,6 +127,7 @@
   document.body.appendChild(sky);
 
   const isMobile = () => window.innerWidth < 768;
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
   const totalCount = isMobile() ? 4 : 5;
   const readingKeepCount = isMobile() ? 2 : 3;
 
@@ -145,13 +193,26 @@
   const butterflies = [];
   for (let i = 0; i < totalCount; i++) {
     const palette = PALETTES[i % PALETTES.length];
+    const glowPalette = FIREFLY_PALETTES[i % FIREFLY_PALETTES.length];
     const el = document.createElement('div');
     el.className = 'bfly';
+
     const size = isMobile() ? 20 + Math.random() * 8 : 24 + Math.random() * 11;
     const flapDur = 0.26 + Math.random() * 0.18;
+    const glowSize = isMobile() ? 5.5 + Math.random() * 2.5 : 6.5 + Math.random() * 3;
+    const blinkDur = 2.4 + Math.random() * 2.2;
+    const blinkDelay = -Math.random() * 4;
+
     el.style.setProperty('--bfly-size', `${size.toFixed(1)}px`);
     el.style.setProperty('--flap-dur', `${flapDur.toFixed(2)}s`);
-    el.innerHTML = makeButterflySvg(palette);
+    el.style.setProperty('--ffly-size', `${glowSize.toFixed(1)}px`);
+    el.style.setProperty('--ffly-core', glowPalette.core);
+    el.style.setProperty('--ffly-mid', glowPalette.mid);
+    el.style.setProperty('--ffly-outer', glowPalette.outer);
+    el.style.setProperty('--blink-dur', `${blinkDur.toFixed(2)}s`);
+    el.style.setProperty('--blink-delay', `${blinkDelay.toFixed(2)}s`);
+
+    el.innerHTML = makeButterflySvg(palette) + '<span class="ffly-glow" aria-hidden="true"></span>';
     sky.appendChild(el);
 
     const startX = 40 + Math.random() * Math.max(200, vw - 80);
@@ -199,6 +260,7 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000 || 0.016));
     lastTime = now;
     const reading = inReadingZone();
+    const dark = isDark();
 
     for (let i = 0; i < butterflies.length; i++) {
       const b = butterflies[i];
@@ -208,25 +270,30 @@
 
       if (dist < 42 || now > b.retargetAt) {
         b.target = pickTarget(reading);
-        b.retargetAt = now + 3800 + Math.random() * 4400;
+        b.retargetAt = now + (dark ? 4600 : 3800) + Math.random() * 4400;
       }
 
-      const desiredSpeed = b.speed * (reading ? 0.62 : 1.0);
+      const modeMult = dark ? 0.58 : 1.0;
+      const desiredSpeed = b.speed * modeMult * (reading ? 0.62 : 1.0);
       const safeDist = Math.max(1, dist);
       const steerX = (dx / safeDist) * desiredSpeed;
       const steerY = (dy / safeDist) * desiredSpeed;
 
-      b.phase += dt * (reading ? 2.1 : 3.2);
-      b.vx += ((steerX + Math.cos(b.phase * 0.7) * 14) - b.vx) * Math.min(1, dt * 1.6);
-      b.vy += ((steerY + Math.sin(b.phase * 1.4) * 20) - b.vy) * Math.min(1, dt * 1.6);
+      b.phase += dt * (dark ? 1.5 : reading ? 2.1 : 3.2);
+      const swayX = dark ? 10 : 14;
+      const swayY = dark ? 13 : 20;
+      b.vx += ((steerX + Math.cos(b.phase * 0.7) * swayX) - b.vx) * Math.min(1, dt * 1.6);
+      b.vy += ((steerY + Math.sin(b.phase * 1.4) * swayY) - b.vy) * Math.min(1, dt * 1.6);
 
       b.x += b.vx * dt;
       b.y += b.vy * dt;
 
-      const targetAngle = Math.atan2(b.vy, b.vx) * (180 / Math.PI) + 90;
+      const targetAngle = dark ? 0 : Math.atan2(b.vy, b.vx) * (180 / Math.PI) + 90;
       b.angle += wrapAngleDiff(targetAngle - b.angle) * Math.min(1, dt * 5.2);
 
-      const targetOpacity = reading ? (b.keepWhenReading ? 0.56 : 0) : 0.94;
+      const targetOpacity = reading
+        ? (b.keepWhenReading ? (dark ? 0.68 : 0.56) : 0)
+        : (dark ? 1.0 : 0.94);
       const scale = reading ? 0.86 : 1.0;
 
       b.el.style.opacity = String(targetOpacity);
